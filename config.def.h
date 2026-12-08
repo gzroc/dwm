@@ -38,7 +38,7 @@ static const Rule rules[] = {
      *	WM_NAME(STRING) = title
      */
     /* class      instance    title       tags mask     isfloating   monitor */
-    { "GoldenDict",                        NULL,       NULL,       1 << 6,            0,           -1 },
+    { "GoldenDict",                        NULL,       NULL,       0,            0,           -1 },  /* 0=跟随当前tag：划词弹窗才能跨tag弹出 */
     { "qBittorrent",                       NULL,       NULL,       1 << 8,            0,           -1 },
     { "lx-music-desktop",                  NULL,       NULL,       1 << 2,            1,           -1 },
     { "electron-netease-cloud-music",      NULL,       NULL,       1 << 3,            1,           -1 },
@@ -60,10 +60,10 @@ static const int lockfullscreen = 1; /* 1: 全屏时强制聚焦在全屏窗口�
 #include "gaplessgrid.c"
 static const Layout layouts[] = {
     /* symbol     arrange function */
-    { "[]=",      tile },    /* 第一项为默认布局 */
-    { "><>",      NULL },    /* 没有布局函数意味着浮动行为 */
-    { "[M]",      monocle }, /* 单窗口最大化布局 */
-    { "..",      gaplessgrid }, /* 无间隙网格布局 */
+    { "平铺",      tile },    /* 第一项为默认布局 */
+    { "浮动",      NULL },    /* 没有布局函数意味着浮动行为 */
+    { "单一",      monocle }, /* 单窗口最大化布局 */
+    { "表格",      gaplessgrid }, /* 无间隙网格布局 */
 };
 
 /* 按键定义 */
@@ -80,10 +80,10 @@ static const Layout layouts[] = {
 #define STATUSBAR "dwmblocks" /* 状态栏的命令 */
 
 /* 命令 */
-static const char *lockcmd[] = { "i3lock", NULL };
+static const char *lockcmd[] = { "i3lock", "-c", "000000", NULL };
 static const char *dmenucmd[] = { "rofi", "-no-lazy-grab", "-show", "drun", "-modi", "drun", "-theme", "/home/ken/.config/rofi/launchers/colorful/style_2.rasi", NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
-static const char *termcmd_st[]  = { "st", NULL };
+static const char *termcmd_st[]  = { "kitty", NULL };
 static const char *volup[]  = { "/home/ken/github/scripts/volup.sh", NULL };
 static const char *voldown[]  = { "/home/ken/github/scripts/voldown.sh", NULL };
 static const char *volmute[]  = { "/home/ken/github/scripts/volmute.sh", NULL };
